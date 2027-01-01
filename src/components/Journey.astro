@@ -7,13 +7,20 @@ import Ref from './Ref.astro';
 const today = new Date();
 const end = today.getUTCFullYear() + today.getUTCMonth() / 12;
 const start = Math.min(...jobs.map((job) => job.from));
+
+/** Splits a summary around its key phrase. */
+function split(summary: string, key = '') {
+  const at = summary.indexOf(key);
+  if (at < 0) throw new Error(`"${key}" is not in the summary "${summary}"`);
+  return { before: summary.slice(0, at), key, after: summary.slice(at + key.length) };
+}
 const percent = (years: number) => `${(years / (end - start)) * 100}%`;
 ---
 
 <section id="work" class="band window">
   <h2>Professional journey</h2>
   {
-    jobs.map((job) => (
+    jobs.map((job) => ({ ...job, text: split(job.summary, job.key) })).map((job) => (
       <article class="row">
         <div class="aside">
           <h3>{job.name}</h3>
@@ -34,7 +41,7 @@ const percent = (years: number) => `${(years / (end - start)) * 100}%`;
         </div>
         <div class="main">
           <p class="statement">
-            {job.summary}<Ref n={job.n} />
+            {job.text.before}<span class="key">{job.text.key}</span>{job.text.after}<Ref n={job.n} />
           </p>
           <Footnote n={job.n}>{job.note}</Footnote>
         </div>

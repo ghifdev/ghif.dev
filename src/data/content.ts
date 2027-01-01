@@ -11,6 +11,8 @@ type Job = {
   to?: number;
   kind: 'work' | 'study';
   summary: string;
+  /** The result to pick out in coral, worded exactly as in the summary. */
+  key?: string;
   note: string;
 };
 
@@ -24,6 +26,7 @@ export const jobs: Job[] = [
     kind: 'work',
     summary:
       "I build the platform that runs AI across the company. I also led the in-house data platform that replaced three legacy systems and saved $2M a year, and I'm now moving it to Databricks.",
+    key: 'saved $2M a year',
     note: 'I appear in one of their commercials.',
   },
   {
@@ -36,6 +39,7 @@ export const jobs: Job[] = [
     kind: 'work',
     summary:
       'I turned terabytes of daily shopping traffic into metrics teams could use, and cut a two-day data pipeline to four hours.',
+    key: 'cut a two-day data pipeline to four hours',
     note: 'This is where I first seriously considered learning Chinese #iykyk. See footnote 16.',
   },
   {
@@ -70,6 +74,7 @@ export const jobs: Job[] = [
     kind: 'work',
     summary:
       'I brought sensors and predictive models to semiconductor factories, including one that predicts pump failures and could save up to $1M a year.',
+    key: 'could save up to $1M a year',
     note: "I composed their Quality Campaign jingle. Don't ask me for the lyrics.",
   },
   {

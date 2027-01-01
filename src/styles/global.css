@@ -131,6 +131,10 @@ sup {
   flex: 1.8 1 420px;
   min-width: 0;
 }
+/* The words worth remembering */
+.key {
+  color: var(--accent);
+}
 .statement {
   margin: 0;
   font-size: clamp(20px, 1.9vw, 24px);
