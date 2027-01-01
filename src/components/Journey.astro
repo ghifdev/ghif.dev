@@ -1,0 +1,82 @@
+---
+import { jobs } from '../data/content';
+import Footnote from './Footnote.astro';
+import Ref from './Ref.astro';
+
+// The timeline runs from the first entry to the month the site was built.
+const today = new Date();
+const end = today.getUTCFullYear() + today.getUTCMonth() / 12;
+const start = Math.min(...jobs.map((job) => job.from));
+const percent = (years: number) => `${(years / (end - start)) * 100}%`;
+---
+
+<section id="work" class="band">
+  <h2>Professional journey</h2>
+  {
+    jobs.map((job) => (
+      <article class="row">
+        <div class="aside">
+          <h3>{job.name}</h3>
+          <p class="meta">
+            {job.role}
+            <br />
+            {job.when}
+          </p>
+          <div class="track" aria-hidden="true">
+            <div
+              class:list={['bar', job.to ? job.kind : 'current']}
+              style={{
+                left: percent(job.from - start),
+                width: percent((job.to ?? end) - job.from),
+              }}
+            />
+          </div>
+        </div>
+        <div class="main">
+          <p class="statement">
+            {job.summary}<Ref n={job.n} />
+          </p>
+          <Footnote n={job.n}>{job.note}</Footnote>
+        </div>
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .band {
+    padding-block: 72px;
+  }
+  article {
+    border-top: 1px solid var(--line);
+    padding: 26px 0 32px;
+  }
+  h3 {
+    font-size: 23px;
+    line-height: 1.25;
+  }
+  .meta {
+    margin: 2px 0 0;
+    color: #505e72;
+  }
+  .track {
+    position: relative;
+    height: 16px;
+    max-width: 420px;
+    margin-top: 14px;
+    background: var(--wash);
+  }
+  .bar {
+    position: absolute;
+    inset-block: 0;
+  }
+  .current {
+    background: var(--accent);
+  }
+  .work {
+    background: var(--ink);
+  }
+  .study {
+    background: #a2b0c1;
+  }
+</style>

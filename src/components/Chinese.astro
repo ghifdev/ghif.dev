@@ -1,0 +1,42 @@
+---
+import Hobby from './Hobby.astro';
+---
+
+<Hobby id="chinese" title="Chinese" n={16}>
+  <p>
+    I'm pacing myself with daily lessons on HelloChinese until I'm confident enough for an in-person
+    course.
+  </p>
+  <Fragment slot="note">
+    I took a formal course once, then gave up. Yes, I know what the big word here means.
+  </Fragment>
+  <div slot="toy" class="word">
+    <div class="hanzi" lang="zh-Hans">坚持</div>
+    <p><strong lang="zh-Latn">jiānchí</strong>, to keep at it</p>
+  </div>
+</Hobby>
+
+<style>
+  /* Holds only the two characters above. Changing the word means making a new
+     subset; the README says how. */
+  @font-face {
+    font-family: 'Noto Serif SC Subset';
+    font-weight: 700;
+    font-display: swap;
+    src: url('../assets/fonts/noto-serif-sc-jianchi.woff2') format('woff2');
+  }
+  .word {
+    text-align: center;
+  }
+  .hanzi {
+    font-family: 'Noto Serif SC Subset', 'Songti SC', 'SimSun', serif;
+    font-weight: 700;
+    font-size: clamp(130px, 20vw, 270px);
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  p {
+    margin: 10px 0 0;
+    font-size: 20px;
+  }
+</style>

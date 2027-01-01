@@ -1,0 +1,84 @@
+---
+import Footnote from './Footnote.astro';
+import Ref from './Ref.astro';
+---
+
+<section class="hero">
+  <div class="intro">
+    <h1>Hi! I am Ghif<Ref n={1} /></h1>
+    <p class="lead">
+      I'm an AI and data professional at Singapore Airlines. I build and maintain the big data and
+      GenAI platform behind use cases across the company, and I make side projects for fun.
+    </p>
+    <p class="linkedin">
+      <a href="https://www.linkedin.com/in/ghifari-rahadian/">Ghif on LinkedIn</a>
+    </p>
+    <Footnote n={1} rule>It's pronounced GIF.</Footnote>
+  </div>
+  <!-- Swap this block for the real photo, cropped to 4:5. -->
+  <div class="photo">
+    <svg viewBox="0 0 400 500" aria-hidden="true">
+      <path d="M30 500q0-138 116-160l22-10v-50h64v50l22 10q116 22 116 160z" fill="#16263f"></path>
+      <path d="M168 300q32 34 64 0v-40h-64z" fill="#8b9bad"></path>
+      <rect x="136" y="116" width="128" height="164" rx="62" fill="#a2b0c1"></rect>
+      <path d="M132 196q-14-104 68-104t68 104q-8-44-30-52-38 14-76 0-22 8-30 52z" fill="#16263f"
+      ></path>
+    </svg>
+    <span>Placeholder photo</span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 64px;
+    align-items: center;
+    padding: clamp(32px, 5vw, 72px) var(--gutter) 72px;
+  }
+  .intro {
+    flex: 1.5 1 480px;
+    min-width: 0;
+  }
+  h1 {
+    margin: 0;
+    font-weight: 500;
+    font-size: clamp(64px, 10.5vw, 142px);
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+  }
+  h1 :global(sup) {
+    font-size: 0.5em;
+  }
+  .lead {
+    margin: 32px 0 0;
+    max-width: 27em;
+    font-size: clamp(21px, 2.1vw, 27px);
+    line-height: 1.4;
+  }
+  .linkedin {
+    margin: 26px 0 0;
+    font-weight: 700;
+  }
+  .photo {
+    position: relative;
+    flex: 1 1 300px;
+    min-width: 0;
+    max-width: 440px;
+    aspect-ratio: 4 / 5;
+    background: #e6edf4;
+    overflow: hidden;
+  }
+  .photo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .photo span {
+    position: absolute;
+    inset: auto 0 22px;
+    color: var(--paper);
+    font-weight: 500;
+    text-align: center;
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+// Two columns: words and a footnote on one side, something to play with on the other.
+import Footnote from './Footnote.astro';
+import Ref from './Ref.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  n: number;
+  /** Set when the text places its own <Ref>, so the heading doesn't repeat it. */
+  refInText?: boolean;
+}
+const { id, title, n, refInText } = Astro.props;
+---
+
+<section id={id}>
+  <div class="words">
+    <h3>{title}{!refInText && <Ref n={n} />}</h3>
+    <slot />
+    <Footnote n={n} rule><slot name="note" /></Footnote>
+  </div>
+  <div class="toy"><slot name="toy" /></div>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 72px;
+    align-items: center;
+    margin: 0 var(--gutter);
+    padding: 56px 0;
+    border-top: 1px solid var(--line);
+  }
+  .words {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+  .toy {
+    flex: 1.2 1 400px;
+    min-width: 0;
+  }
+  h3 {
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: clamp(30px, 3.2vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+  .words > :global(p:not(.footnote)) {
+    margin: 16px 0 0;
+    max-width: 28em;
+    font-size: 20px;
+  }
+</style>
