@@ -25,9 +25,11 @@ npm run preview  # serve the built site
 
 ## Deployment
 
-Every push to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`. In the repository settings, the Pages source has to be set to **GitHub Actions**.
+The site is set up for [ghif.dev](https://ghif.dev) on Cloudflare Workers through `wrangler.jsonc`. Connect the repository in the Cloudflare dashboard as `ghif-dev`, with `npm run build` as the build command and `npx wrangler deploy` as the deploy command.
+
+Every push to `main` also deploys a preview to GitHub Pages through `.github/workflows/pages.yml`. In the repository settings, the Pages source has to be set to **GitHub Actions**.
 
 ## Still to do
 
 - Link Detective Vesper once it opens
-- Point ghif.dev at the deployed site
+- Connect the repository in Cloudflare
