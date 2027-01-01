@@ -1,0 +1,122 @@
+---
+import Footnote from './Footnote.astro';
+import Ref from './Ref.astro';
+---
+
+<section id="now" class="band">
+  <h2>Current work</h2>
+
+  <article class="row">
+    <h3 class="aside">GenAI platform and governance</h3>
+    <p class="main statement">
+      I build the platform that lets every team explore AI, while keeping it safe, accountable and
+      worth the money.
+    </p>
+    <div class="details four">
+      <div>
+        <h4>LLM Gateway<Ref n={2} /></h4>
+        One central endpoint for all language models, with every cost traced to the business unit behind
+        it.
+      </div>
+      <div>
+        <h4>Guardrails</h4>
+        PII masked before it reaches third-party models, and shared rules on safety and model versions,
+        with freedom for each unit to build what it needs.
+      </div>
+      <div>
+        <h4>Return on investment</h4>
+        Spending set against measurable results for each use case, so every token can be justified.
+      </div>
+      <div>
+        <h4>Main tech stack</h4>
+        LiteLLM, SigNoz, Docker, and AWS (EC2, Lambda, DynamoDB, CloudFormation, QuickSight)
+      </div>
+    </div>
+    <Footnote n={2} rule>Yes, I can see all your prompts.</Footnote>
+  </article>
+
+  <article class="row">
+    <h3 class="aside">Databricks migration</h3>
+    <p class="main statement">
+      I'm moving our in-house data platform to Databricks, so it can keep up with how fast AI is
+      changing.<Ref n={3} />
+    </p>
+    <div class="details two">
+      <div>
+        <h4>Why we're moving</h4>
+        AI moves quickly. A proven platform lets us adopt new features as they arrive, instead of building
+        each one ourselves. Two we're aiming for:
+        <ul>
+          <li>
+            <strong>Genie</strong>, so people can ask questions about their data in plain language and
+            build their own dashboards
+          </li>
+          <li>
+            <strong>A shared context layer</strong>, with metric views and Unity Ontology, so every
+            dashboard, query and AI agent uses the same terms
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h4>My role</h4>
+        From the first test to the final pipeline, I work on:
+        <ul>
+          <li><strong>Proof of concept</strong>, to check that Databricks would work for us</li>
+          <li>
+            <strong>Cost model</strong>, using tags to show what each team uses, so every team can get
+            the compute it needs
+          </li>
+          <li>
+            <strong>Migration</strong> of about 20 pipelines from the old platform, which is ongoing
+          </li>
+        </ul>
+      </div>
+    </div>
+    <Footnote n={3} rule>I built the old one too. Awkward.</Footnote>
+  </article>
+</section>
+
+<style>
+  .band {
+    padding-block: 64px 36px;
+  }
+  article {
+    border-top: 1.5px solid var(--ink);
+    padding: 26px 0 36px;
+  }
+  h3 {
+    font-weight: 500;
+    font-size: clamp(25px, 2.5vw, 33px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  h4 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .details {
+    display: grid;
+    flex: 1 1 100%;
+    margin-top: 6px;
+  }
+  .four {
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 22px 32px;
+  }
+  .two {
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 26px 64px;
+  }
+  ul {
+    margin: 10px 0 0;
+    padding-left: 1.1em;
+  }
+  li {
+    padding: 3px 0;
+  }
+  article :global(.footnote) {
+    flex: 1 1 100%;
+    margin-top: 8px;
+  }
+</style>

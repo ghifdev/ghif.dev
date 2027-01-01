@@ -1,0 +1,81 @@
+<header id="top">
+  <a class="home" href="#top">ghif.dev</a>
+  <nav aria-label="Sections">
+    <a href="#now">Now</a>
+    <a href="#work">Journey</a>
+    <a href="#projects">Projects</a>
+    <a href="#hobbies">Hobbies</a>
+  </nav>
+  <div class="who" role="group" aria-label="Who's reading?">
+    <button type="button" data-pick="recruiter" aria-pressed="true">I'm a recruiter</button>
+    <button type="button" data-pick="lurker" aria-pressed="false">I'm another lurker</button>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-pick]');
+
+  function show(view: string) {
+    root.dataset.view = view;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.pick === view));
+  }
+
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      const view = b.dataset.pick!;
+      show(view);
+      // Keep the choice in the address, so it survives a reload and can be shared.
+      const url = new URL(location.href);
+      if (view === 'lurker') url.searchParams.set('view', view);
+      else url.searchParams.delete('view');
+      history.replaceState(history.state, '', url);
+    });
+  }
+
+  show(root.dataset.view ?? 'recruiter');
+</script>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    align-items: center;
+    padding: 20px var(--gutter);
+  }
+  .home {
+    font-weight: 700;
+    font-size: 20px;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  nav {
+    display: contents;
+  }
+  nav a {
+    padding: 10px 0;
+  }
+  .who {
+    display: flex;
+    max-width: 100%;
+    padding: 3px;
+    border: 1.5px solid var(--ink);
+    border-radius: 99px;
+  }
+  .who button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .who button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+</style>

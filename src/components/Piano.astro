@@ -1,0 +1,123 @@
+---
+import Hobby from './Hobby.astro';
+import Ref from './Ref.astro';
+
+// Semitones above middle C.
+const white = [
+  ['C', 0],
+  ['D', 2],
+  ['E', 4],
+  ['F', 5],
+  ['G', 7],
+  ['A', 9],
+  ['B', 11],
+  ['High C', 12],
+] as const;
+// The last number is the distance from the left, in percent.
+const black = [
+  ['C sharp', 1, 8.5],
+  ['D sharp', 3, 21],
+  ['F sharp', 6, 46],
+  ['G sharp', 8, 58.5],
+  ['A sharp', 10, 71],
+] as const;
+---
+
+<Hobby id="music" title="Music" n={13} refInText>
+  <p>
+    I'm a semi-professional pianist, now learning other instruments.<span class="ref"
+      ><Ref n={13} /></span
+    > This octave works, so have a go.
+  </p>
+  <Fragment slot="note">
+    I can also play hand flute. Happy to demonstrate, should we meet in real life.
+  </Fragment>
+  <div slot="toy" class="keys" role="group" aria-label="One octave of piano keys">
+    {white.map(([name, n]) => <button type="button" class="white" data-note={n}>{name}</button>)}
+    {
+      black.map(([name, n, left]) => (
+        <button
+          type="button"
+          class="black"
+          data-note={n}
+          aria-label={name}
+          style={{ left: `${left}%` }}
+        />
+      ))
+    }
+  </div>
+</Hobby>
+
+<script>
+  const MIDDLE_C = 261.63;
+  let audio: AudioContext | undefined;
+
+  function play(semitones: number) {
+    audio ??= new AudioContext();
+    void audio.resume();
+    const t = audio.currentTime;
+    const gain = audio.createGain();
+    const osc = audio.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.value = MIDDLE_C * 2 ** (semitones / 12);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.3, t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + 1.2);
+  }
+
+  for (const key of document.querySelectorAll<HTMLButtonElement>('[data-note]')) {
+    let release: number | undefined;
+    key.addEventListener('click', () => {
+      key.classList.add('down');
+      clearTimeout(release);
+      release = window.setTimeout(() => key.classList.remove('down'), 220);
+      play(Number(key.dataset.note));
+    });
+  }
+</script>
+
+<style>
+  /* This number sits mid-sentence, so unlike the others it takes up space. */
+  .ref :global(sup) {
+    width: auto;
+  }
+  .keys {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    height: clamp(200px, 24vw, 290px);
+    border: 2px solid var(--ink);
+    background: var(--ink);
+  }
+  .white {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 0 12px;
+    border: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .black {
+    position: absolute;
+    top: 0;
+    width: 8%;
+    height: 60%;
+    padding: 0;
+    border: 0;
+    background: var(--ink);
+  }
+  .down {
+    background: var(--accent);
+  }
+  /* Keep the focus ring above the neighbouring keys. */
+  .white:focus-visible {
+    outline-offset: -5px;
+  }
+</style>

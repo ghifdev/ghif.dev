@@ -1,0 +1,135 @@
+---
+import Hobby from './Hobby.astro';
+
+// U+FE0E asks for the plain glyph instead of an emoji.
+const ROOK = '\u265C\uFE0E';
+const KING = '\u265A\uFE0E';
+const PAWN = '\u265F\uFE0E';
+
+const pieces: Record<string, { glyph: string; side: 'white' | 'black'; name: string }> = {
+  e1: { glyph: ROOK, side: 'white', name: 'white rook' },
+  g1: { glyph: KING, side: 'white', name: 'white king' },
+  g8: { glyph: KING, side: 'black', name: 'black king' },
+  f7: { glyph: PAWN, side: 'black', name: 'black pawn' },
+  g7: { glyph: PAWN, side: 'black', name: 'black pawn' },
+  h7: { glyph: PAWN, side: 'black', name: 'black pawn' },
+};
+
+const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) =>
+  [...'abcdefgh'].map((file, i) => ({
+    at: `${file}${rank}`,
+    dark: (i + rank) % 2 === 1,
+    piece: pieces[`${file}${rank}`],
+  })),
+);
+---
+
+<Hobby id="games" title="Games" n={15}>
+  <p>
+    I play a variety, currently focusing on DotA 2, Oxygen Not Included and chess. It's White's move,
+    and there's a checkmate on the board. Pick the square.
+  </p>
+  <p class="verdict" id="chess-verdict" role="status">White to move. Mate in one.</p>
+  <Fragment slot="note">
+    I'm planning to stream on Twitch, but I'm still overcoming my camera shyness.
+  </Fragment>
+  <div slot="toy" class="board" id="chess-board" role="group" aria-label="Chess board">
+    {
+      squares.map(({ at, dark, piece }) => (
+        <button
+          type="button"
+          class:list={[{ dark }, piece?.side]}
+          data-at={at}
+          aria-label={piece ? `${at}, ${piece.name}` : at}
+        >
+          {piece?.glyph}
+        </button>
+      ))
+    }
+  </div>
+</Hobby>
+
+<script>
+  const FROM = 'e1';
+  const MATE = 'e8';
+
+  const board = document.getElementById('chess-board')!;
+  const verdict = document.getElementById('chess-verdict')!;
+  const square = (at: string) => board.querySelector<HTMLButtonElement>(`[data-at="${at}"]`)!;
+
+  let won = false;
+  let picked: HTMLButtonElement | undefined;
+
+  function moveRook(from: string, to: string) {
+    const a = square(from);
+    const b = square(to);
+    b.textContent = a.textContent;
+    b.classList.add('white');
+    b.setAttribute('aria-label', `${to}, white rook`);
+    a.textContent = '';
+    a.classList.remove('white');
+    a.setAttribute('aria-label', from);
+  }
+
+  board.addEventListener('click', (event) => {
+    const target = (event.target as Element).closest<HTMLButtonElement>('button');
+    if (!target) return;
+    picked?.classList.remove('wrong', 'mate');
+
+    // Once it's solved, the next click puts the rook back.
+    if (won) {
+      moveRook(MATE, FROM);
+      won = false;
+      picked = undefined;
+      verdict.textContent = 'White to move. Mate in one.';
+      return;
+    }
+
+    picked = target;
+    won = target.dataset.at === MATE;
+    target.classList.add(won ? 'mate' : 'wrong');
+    if (won) moveRook(FROM, MATE);
+    verdict.textContent = won ? 'Checkmate. Good game!' : 'Not that one. Try again.';
+  });
+</script>
+
+<style>
+  .verdict {
+    min-height: 1.55em;
+    font-weight: 700;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    max-width: 480px;
+    border: 2px solid var(--ink);
+  }
+  .board button {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    background: #f4f7fa;
+    color: var(--ink);
+    font-family: 'DejaVu Sans', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1;
+  }
+  .board .dark {
+    background: #cfdae6;
+  }
+  .board .white {
+    color: var(--paper);
+    -webkit-text-stroke: 1.5px var(--ink);
+  }
+  .board .wrong {
+    background: var(--wash);
+  }
+  .board .mate {
+    background: var(--accent);
+  }
+  .board button:focus-visible {
+    z-index: 1;
+  }
+</style>

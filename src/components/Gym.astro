@@ -1,0 +1,114 @@
+---
+import { liftLabel, lifts, platesSvg, totalLabel } from '../lib/lifts';
+import Hobby from './Hobby.astro';
+---
+
+<Hobby id="gym" title="Gym" n={14}>
+  <p>
+    I'm an intermediate powerlifter and train four times a week. These are my personal bests. Add more
+    if you believe in me.
+  </p>
+  <div class="buttons">
+    <button type="button" class="more" id="lift-more">Add 5 kg to each</button>
+    <button type="button" class="less" id="lift-less">Back to reality</button>
+  </div>
+  <Fragment slot="note">
+    Written here so that I have to keep going. The bar is braver than I am.
+  </Fragment>
+  <div slot="toy">
+    {
+      lifts.map(({ name, best }) => (
+        <div class="lift" data-lift={name}>
+          <p>
+            {name}
+            <br />
+            <strong>{best} kg</strong>
+          </p>
+          <svg viewBox="0 0 420 124" role="img" aria-label={liftLabel(name, best)}>
+            <g fill="#8b9bad">
+              <rect x="4" y="58" width="412" height="8" />
+              <rect x="108" y="52" width="7" height="20" />
+              <rect x="305" y="52" width="7" height="20" />
+            </g>
+            <g class="plates" set:html={platesSvg(best)} />
+          </svg>
+        </div>
+      ))
+    }
+    <p class="total" id="lift-total" role="status">{totalLabel(0)}</p>
+  </div>
+</Hobby>
+
+<script>
+  import { liftLabel, lifts, MAX_EXTRA, platesSvg, STEP, totalLabel } from '../lib/lifts';
+
+  let extra = 0;
+
+  function load(next: number) {
+    extra = Math.min(MAX_EXTRA, next);
+    for (const { name, best } of lifts) {
+      const kg = best + extra;
+      const row = document.querySelector(`[data-lift="${name}"]`)!;
+      row.querySelector('strong')!.textContent = `${kg} kg`;
+      row.querySelector('svg')!.setAttribute('aria-label', liftLabel(name, kg));
+      row.querySelector('.plates')!.innerHTML = platesSvg(kg);
+    }
+    document.getElementById('lift-total')!.textContent = totalLabel(extra);
+  }
+
+  document.getElementById('lift-more')!.addEventListener('click', () => load(extra + STEP));
+  document.getElementById('lift-less')!.addEventListener('click', () => load(0));
+</script>
+
+<style>
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .buttons button {
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 99px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .more {
+    border: 0;
+    background: var(--accent);
+  }
+  .less {
+    border: 1.5px solid var(--ink);
+    background: transparent;
+  }
+  .lift {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 28px);
+    padding: 10px 0;
+  }
+  .lift p {
+    flex: 0 0 clamp(104px, 11vw, 150px);
+    margin: 0;
+  }
+  .lift strong {
+    font-weight: 500;
+    font-size: clamp(30px, 3.2vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .lift svg {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    height: auto;
+  }
+  .total {
+    margin: 14px 0 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+</style>

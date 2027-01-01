@@ -1,0 +1,54 @@
+---
+import Chess from './Chess.astro';
+import Chinese from './Chinese.astro';
+import Gym from './Gym.astro';
+import Piano from './Piano.astro';
+---
+
+<section id="hobbies">
+  <div class="top">
+    <h2>Hobbies</h2>
+    <ul class="recruiter">
+      <li><strong>Music:</strong> semi-professional pianist, now learning other instruments</li>
+      <li><strong>Gym:</strong> intermediate powerlifter, training four times a week</li>
+      <li>
+        <strong>Games:</strong> a variety, currently DotA 2, Oxygen Not Included and chess
+      </li>
+      <li><strong>Chinese:</strong> daily lessons on HelloChinese</li>
+    </ul>
+  </div>
+  <div class="lurker">
+    <Piano />
+    <Gym />
+    <Chess />
+    <Chinese />
+  </div>
+</section>
+
+<style>
+  #hobbies {
+    border-top: 1px solid var(--line);
+    padding-top: 72px;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 64px;
+    padding: 0 var(--gutter) 48px;
+  }
+  h2 {
+    flex: 1 1 280px;
+    margin: 0;
+  }
+  ul {
+    flex: 2 1 440px;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 0 24px 1.1em;
+    font-size: 20px;
+  }
+  li {
+    padding: 5px 0;
+  }
+</style>

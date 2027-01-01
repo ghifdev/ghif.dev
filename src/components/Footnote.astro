@@ -1,0 +1,10 @@
+---
+// Lurker view only. `rule` draws the coral line above it.
+interface Props {
+  n: number;
+  rule?: boolean;
+}
+const { n, rule } = Astro.props;
+---
+
+<p class:list={['footnote lurker', { rule }]}><strong>{n}</strong> <slot /></p>

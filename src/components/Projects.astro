@@ -1,0 +1,51 @@
+---
+import { projects } from '../data/content';
+import Footnote from './Footnote.astro';
+import Ref from './Ref.astro';
+---
+
+<section id="projects" class="band">
+  <h2>Passion projects</h2>
+  {
+    projects.map((project) => (
+      <article class="row">
+        <h3 class="aside">
+          {project.url ? <a href={project.url}>{project.name}</a> : project.name}
+        </h3>
+        <div class="main">
+          <p>
+            {project.what}<Ref n={project.n} />
+          </p>
+          <Footnote n={project.n}>{project.note}</Footnote>
+        </div>
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .band {
+    padding-block: 80px;
+  }
+  h2 {
+    margin-bottom: 36px;
+  }
+  article {
+    row-gap: 10px;
+    align-items: baseline;
+    border-top: 1.5px solid var(--ink);
+    padding: 24px 0 30px;
+  }
+  h3 {
+    font-weight: 500;
+    font-size: clamp(32px, 3.6vw, 46px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+  p {
+    margin: 0;
+  }
+  article :global(.footnote) {
+    margin-top: 8px;
+  }
+</style>

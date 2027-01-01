@@ -8,6 +8,23 @@ One page with two views: a straightforward one for recruiters, and a footnoted o
 
 [ghif.dev mockups](https://claude.ai/artifact/PW1kyUUgYttsHiJ5KMRdEG) (private link). The current direction is on the **Footnotes** page.
 
-## Status
+## Development
 
-Not built yet. The framework is still to be chosen.
+Built with [Astro](https://astro.build) as a static site. Needs Node 22.23.4 or later.
+
+```bash
+npm install
+npm run dev      # local server with live reload
+npm run build    # type check, then build to dist/
+npm run preview  # serve the built site
+```
+
+- Jobs and projects, with their footnotes, are in `src/data/content.ts`. Everything else is written in its section's file in `src/components/`.
+- Anything with the class `lurker` or `recruiter` shows only in that view. `?view=lurker` opens the footnoted one.
+- The big Chinese word uses a font file holding only its two characters. To change the word, make a new subset of Noto Serif SC Bold with `pyftsubset <font> --text=<word> --flavor=woff2`.
+
+## Still to do
+
+- Replace the placeholder photo in `src/components/Hero.astro`
+- Link Detective Vesper once it opens
+- Choose a host and deploy
