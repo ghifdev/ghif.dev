@@ -99,7 +99,7 @@ sup {
   max-width: 360px;
   margin-top: 26px;
   padding-top: 10px;
-  border-top: 1.5px solid var(--accent);
+  border-top: 1.5px solid var(--line);
 }
 @media (max-width: 760px) {
   .footnote.rule {
