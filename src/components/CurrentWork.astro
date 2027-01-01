@@ -9,8 +9,8 @@ import Ref from './Ref.astro';
   <article class="row">
     <h3 class="aside">GenAI platform and governance</h3>
     <p class="main statement">
-      I build the platform that lets every team explore AI, while keeping it safe, accountable and
-      worth the money.
+      I build the platform that lets every team explore AI, while keeping it
+      <span class="key">safe, accountable and worth the money</span>.
     </p>
     <div class="details four">
       <div>
@@ -38,8 +38,8 @@ import Ref from './Ref.astro';
   <article class="row">
     <h3 class="aside">Databricks migration</h3>
     <p class="main statement">
-      I'm moving our in-house data platform to Databricks, so it can keep up with how fast AI is
-      changing.<Ref n={3} />
+      I'm moving our in-house data platform to Databricks, so it can
+      <span class="key">keep up with how fast AI is changing</span>.<Ref n={3} />
     </p>
     <div class="details two">
       <div>
@@ -89,6 +89,9 @@ import Ref from './Ref.astro';
     font-size: clamp(25px, 2.5vw, 33px);
     line-height: 1.2;
     letter-spacing: -0.025em;
+  }
+  .key {
+    color: var(--accent);
   }
   h4 {
     margin: 0 0 4px;
