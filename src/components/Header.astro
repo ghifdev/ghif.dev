@@ -1,4 +1,5 @@
-<header id="top">
+<!-- "#top" needs no matching id: browsers take it as the top of the page. -->
+<header>
   <a class="home" href="#top">ghif<span class="dot">.</span>dev</a>
   <nav aria-label="Sections">
     <a href="#now">Now</a>
@@ -43,6 +44,32 @@
     gap: 6px 28px;
     align-items: center;
     padding: 20px var(--gutter);
+  }
+  /* Stays in view on desktop. On phones it's three rows, too tall to keep. */
+  @media (min-width: 1024px) {
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: var(--header);
+      box-sizing: border-box;
+      padding-block: 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      /* The line shows only once the page has scrolled, where supported. Not the
+         `animation` shorthand: the minifier folds the timeline into it, which
+         browsers reject. */
+      animation-name: line;
+      animation-duration: 1ms;
+      animation-fill-mode: both;
+      animation-timeline: scroll();
+      animation-range: 0 40px;
+    }
+  }
+  @keyframes line {
+    from {
+      border-color: transparent;
+    }
   }
   .home {
     font-weight: 700;

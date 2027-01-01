@@ -5,6 +5,17 @@
   --line: #dce3eb;
   --wash: #e8edf3;
   --gutter: 5vw;
+  /* Height of the fixed header. It scrolls away on smaller screens. */
+  --header: 0px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --header: 72px;
+  }
+}
+
+html {
+  scroll-padding-top: var(--header);
 }
 
 /* Header links glide to their section */
@@ -119,13 +130,13 @@ sup {
   padding-inline: var(--gutter);
   border-top: 1px solid var(--line);
 }
-/* On desktop, every section fills at least the window */
+/* On desktop, fills at least the window below the header */
 @media (min-width: 1024px) {
   .window {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 100svh;
+    min-height: calc(100svh - var(--header));
     box-sizing: border-box;
   }
 }

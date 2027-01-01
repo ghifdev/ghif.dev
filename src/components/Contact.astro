@@ -44,14 +44,7 @@ const links = [
     flex-wrap: wrap;
     gap: 20px 64px;
     padding: 72px var(--gutter) 64px;
-    background: var(--accent);
-  }
-  @media (min-width: 1024px) {
-    footer {
-      align-content: center;
-      min-height: 100svh;
-      box-sizing: border-box;
-    }
+    border-top: 1px solid var(--line);
   }
   h2 {
     flex: 1 1 280px;
@@ -72,11 +65,5 @@ const links = [
     justify-content: center;
     width: 56px;
     height: 56px;
-  }
-  a:hover {
-    color: var(--paper);
-  }
-  a:focus-visible {
-    outline-color: var(--ink);
   }
 </style>

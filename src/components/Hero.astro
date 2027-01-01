@@ -38,8 +38,7 @@ import Ref from './Ref.astro';
   }
   @media (min-width: 1024px) {
     .hero {
-      /* Shares the first window with the header, which is 92px tall. */
-      min-height: calc(100svh - 92px);
+      min-height: calc(100svh - var(--header));
       box-sizing: border-box;
     }
   }
