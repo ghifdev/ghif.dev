@@ -29,6 +29,5 @@ Every push to `main` deploys to GitHub Pages through `.github/workflows/pages.ym
 
 ## Still to do
 
-- Replace the placeholder photo in `src/components/Hero.astro`
 - Link Detective Vesper once it opens
 - Point ghif.dev at the deployed site
