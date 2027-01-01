@@ -5,13 +5,13 @@ import Ref from './Ref.astro';
 
 <section class="hero">
   <div class="intro">
-    <h1>Hi! I am Ghif<Ref n={1} /></h1>
+    <h1>Hi! I am <span class="name">Ghif</span><Ref n={1} /></h1>
     <p class="lead">
       I'm an AI and data professional at Singapore Airlines. I build and maintain the big data and
       GenAI platform behind use cases across the company, and I make side projects for fun.
     </p>
     <p class="linkedin">
-      <a href="https://www.linkedin.com/in/ghifari-rahadian/">Ghif on LinkedIn</a>
+      <a href="https://www.linkedin.com/in/ghifari-rahadian/" target="_blank">Ghif on LinkedIn</a>
     </p>
     <Footnote n={1} rule>It's pronounced GIF.</Footnote>
   </div>
@@ -36,6 +36,13 @@ import Ref from './Ref.astro';
     align-items: center;
     padding: clamp(32px, 5vw, 72px) var(--gutter) 72px;
   }
+  @media (min-width: 1024px) {
+    .hero {
+      /* Shares the first window with the header, which is 92px tall. */
+      min-height: calc(100svh - 92px);
+      box-sizing: border-box;
+    }
+  }
   .intro {
     flex: 1.5 1 480px;
     min-width: 0;
@@ -46,6 +53,9 @@ import Ref from './Ref.astro';
     font-size: clamp(64px, 10.5vw, 142px);
     line-height: 0.94;
     letter-spacing: -0.055em;
+  }
+  .name {
+    color: var(--accent);
   }
   h1 :global(sup) {
     font-size: 0.5em;

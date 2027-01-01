@@ -1,5 +1,5 @@
 <header id="top">
-  <a class="home" href="#top">ghif.dev</a>
+  <a class="home" href="#top">ghif<span class="dot">.</span>dev</a>
   <nav aria-label="Sections">
     <a href="#now">Now</a>
     <a href="#work">Journey</a>
@@ -50,6 +50,9 @@
     text-decoration: none;
     margin-right: auto;
   }
+  .dot {
+    color: var(--accent);
+  }
   nav {
     display: contents;
   }
@@ -75,7 +78,6 @@
     white-space: nowrap;
   }
   .who button[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--accent);
   }
 </style>

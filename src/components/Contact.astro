@@ -28,7 +28,7 @@ const links = [
   <div class="links">
     {
       links.map(({ label, href, icon }) => (
-        <a href={href} aria-label={label} title={label}>
+        <a href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} aria-label={label} title={label}>
           <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true">
             <path d={icon} />
           </svg>
@@ -44,7 +44,14 @@ const links = [
     flex-wrap: wrap;
     gap: 20px 64px;
     padding: 72px var(--gutter) 64px;
-    border-top: 1px solid var(--line);
+    background: var(--accent);
+  }
+  @media (min-width: 1024px) {
+    footer {
+      align-content: center;
+      min-height: 100svh;
+      box-sizing: border-box;
+    }
   }
   h2 {
     flex: 1 1 280px;
@@ -65,5 +72,11 @@ const links = [
     justify-content: center;
     width: 56px;
     height: 56px;
+  }
+  a:hover {
+    color: var(--paper);
+  }
+  a:focus-visible {
+    outline-color: var(--ink);
   }
 </style>

@@ -4,13 +4,13 @@ import Footnote from './Footnote.astro';
 import Ref from './Ref.astro';
 ---
 
-<section id="projects" class="band">
+<section id="projects" class="band window">
   <h2>Passion projects</h2>
   {
     projects.map((project) => (
       <article class="row">
         <h3 class="aside">
-          {project.url ? <a href={project.url}>{project.name}</a> : project.name}
+          {project.url ? <a href={project.url} target="_blank">{project.name}</a> : project.name}
         </h3>
         <div class="main">
           <p>
@@ -33,7 +33,7 @@ import Ref from './Ref.astro';
   article {
     row-gap: 10px;
     align-items: baseline;
-    border-top: 1.5px solid var(--ink);
+    border-top: 1.5px solid var(--accent);
     padding: 24px 0 30px;
   }
   h3 {
