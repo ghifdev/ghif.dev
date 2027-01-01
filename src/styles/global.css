@@ -37,6 +37,17 @@ a:hover {
   color: var(--accent);
 }
 
+/* Links in the text. The menu, logo and icons stay plain. */
+.link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+a.link:hover {
+  color: var(--ink);
+}
+
 button {
   font-family: inherit;
   cursor: pointer;

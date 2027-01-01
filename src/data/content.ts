@@ -90,25 +90,31 @@ export const jobs: Job[] = [
   },
 ];
 
-type Project = { n: number; name: string; url?: string; what: string; note: string };
+type Project = {
+  n: number;
+  name: string;
+  link?: { text: string; url: string };
+  what: string;
+  note: string;
+};
 
 export const projects: Project[] = [
   {
     n: 10,
     name: 'Keepers.id',
-    url: 'https://keepers.id',
+    link: { text: 'Visit Keepers.id', url: 'https://keepers.id' },
     what: 'Turns a camera roll into a photo album in 10 minutes, delivered to your doorstep in a few days.',
     note: 'The album takes 10 minutes. Putting it off took you three years.',
   },
   {
     n: 11,
     name: 'games.ghif.dev',
-    url: 'https://games.ghif.dev',
+    link: { text: 'Play the games', url: 'https://games.ghif.dev' },
     what: 'Small browser games, designed and built by me.',
     note: 'Tested thoroughly, during hours I will not disclose.',
   },
   {
-    // Add a url once it opens.
+    // Add a link once it opens.
     n: 12,
     name: 'Detective Vesper',
     what: 'An AI-generated series about a detective and the murder mysteries she solves. Opening soon.',

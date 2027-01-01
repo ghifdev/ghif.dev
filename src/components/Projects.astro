@@ -9,13 +9,18 @@ import Ref from './Ref.astro';
   {
     projects.map((project) => (
       <article class="row">
-        <h3 class="aside">
-          {project.url ? <a href={project.url} target="_blank">{project.name}</a> : project.name}
-        </h3>
+        <h3 class="aside">{project.name}</h3>
         <div class="main">
           <p>
             {project.what}<Ref n={project.n} />
           </p>
+          {project.link && (
+            <p class="visit">
+              <a class="link" href={project.link.url} target="_blank">
+                {project.link.text}
+              </a>
+            </p>
+          )}
           <Footnote n={project.n}>{project.note}</Footnote>
         </div>
       </article>
@@ -42,16 +47,11 @@ import Ref from './Ref.astro';
     line-height: 1.05;
     letter-spacing: -0.035em;
   }
-  h3 a {
-    color: var(--accent);
-    text-decoration: underline 2px;
-    text-underline-offset: 4px;
-  }
-  h3 a:hover {
-    color: var(--ink);
-  }
   p {
     margin: 0;
+  }
+  .visit {
+    margin-top: 8px;
   }
   article :global(.footnote) {
     margin-top: 8px;
