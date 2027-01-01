@@ -5,12 +5,12 @@
   --line: #dce3eb;
   --wash: #e8edf3;
   --gutter: 5vw;
-  /* Height of the fixed header. It scrolls away on smaller screens. */
-  --header: 0px;
+  /* Height of the fixed header: one row, or two on phones */
+  --header: 72px;
 }
-@media (min-width: 1024px) {
+@media (max-width: 700px) {
   :root {
-    --header: 72px;
+    --header: 98px;
   }
 }
 
