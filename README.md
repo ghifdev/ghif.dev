@@ -23,8 +23,12 @@ npm run preview  # serve the built site
 - Anything with the class `lurker` or `recruiter` shows only in that view. `?view=lurker` opens the footnoted one.
 - The big Chinese word uses a font file holding only its two characters. To change the word, make a new subset of Noto Serif SC Bold with `pyftsubset <font> --text=<word> --flavor=woff2`.
 
+## Deployment
+
+Every push to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`. In the repository settings, the Pages source has to be set to **GitHub Actions**.
+
 ## Still to do
 
 - Replace the placeholder photo in `src/components/Hero.astro`
 - Link Detective Vesper once it opens
-- Choose a host and deploy
+- Point ghif.dev at the deployed site
