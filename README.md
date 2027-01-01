@@ -25,7 +25,7 @@ npm run preview  # serve the built site
 
 ## Deployment
 
-Every push to `main` deploys to [ghif.dev](https://ghif.dev) on Cloudflare Workers, which builds with `npm run build` and deploys with `npx wrangler deploy`. The settings are in `wrangler.jsonc`.
+Every push to `main` deploys to [ghif.dev](https://ghif.dev) on Cloudflare Workers, which builds with `npm run build` and deploys with `npx wrangler deploy`. The settings are in `wrangler.jsonc`. Cloudflare's GitHub app needs access to this repository, or pushes won't start a build.
 
 ## Still to do
 
