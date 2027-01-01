@@ -39,6 +39,39 @@
   }
 
   show(root.dataset.view ?? 'recruiter');
+
+  // Mark the menu link of the section being read.
+  const header = document.querySelector('header')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('nav a')];
+  const sections = links.map((link) => document.querySelector<HTMLElement>(link.hash)!);
+  // A clicked link stays marked until the reader scrolls on their own. A short last
+  // section can't reach the top, and this also skips the sections glided past.
+  let clicked: HTMLAnchorElement | undefined;
+
+  function mark() {
+    const line = header.offsetHeight + innerHeight * 0.3;
+    const atEnd = scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2;
+    const index = atEnd
+      ? links.length - 1
+      : sections.findLastIndex((section) => section.getBoundingClientRect().top <= line);
+    const current = clicked ?? links[index];
+    for (const link of links) {
+      if (link === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) {
+    addEventListener(type, () => (clicked = undefined), { passive: true });
+  }
+  header.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    clicked = link && links.includes(link) ? link : undefined;
+    mark();
+  });
+  addEventListener('scroll', mark, { passive: true });
+  // Also runs once at the start, and whenever switching views changes the height.
+  new ResizeObserver(mark).observe(document.body);
 </script>
 
 <style>
@@ -91,6 +124,9 @@
     nav a:hover {
       color: #505e72;
     }
+  }
+  nav a[aria-current] {
+    color: var(--accent);
   }
   /* Two equal halves, so the pill behind them can slide by exactly its own width. */
   .who {
